@@ -1,0 +1,11 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(cd /d D:\\\\AppMovil)",
+      "Bash(dir /b)",
+      "Bash(dir /b /s lib\\\\*.dart)",
+      "PowerShell(flutter run *)",
+      "PowerShell(flutter analyze *)"
+    ]
+  }
+}

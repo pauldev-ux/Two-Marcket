@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "823332133061",
+    "project_id": "apptwomarkets",
+    "storage_bucket": "apptwomarkets.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:823332133061:android:d4fa817315a47a19aa38ac",
+        "android_client_info": {
+          "package_name": "com.twomarkets.app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBb-Nfl2jFNHIN-6v4uLXqESq079iSo2DE"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
