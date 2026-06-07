@@ -98,25 +98,30 @@ class _AdminSignalsScreenState extends State<AdminSignalsScreen> {
                 separatorBuilder: (_, _) => const SizedBox(height: 14),
                 itemBuilder: (context, i) {
                   final s = signals[i];
-                  return SignalCard(
-                    signal: s,
-                    onTap: () => _openEditor(signal: s),
-                    trailing: Column(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        IconButton(
-                          icon: const Icon(Icons.edit,
-                              color: AppColors.neon, size: 20),
-                          tooltip: 'Editar',
-                          onPressed: () => _openEditor(signal: s),
-                        ),
-                        IconButton(
-                          icon: const Icon(Icons.delete_outline,
-                              color: AppColors.danger, size: 20),
-                          tooltip: 'Eliminar',
-                          onPressed: () => _delete(s),
-                        ),
-                      ],
+                  // Las señales inactivas se atenúan para distinguirlas (no son
+                  // visibles para los usuarios).
+                  return Opacity(
+                    opacity: s.active ? 1 : 0.5,
+                    child: SignalCard(
+                      signal: s,
+                      onTap: () => _openEditor(signal: s),
+                      trailing: Column(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          IconButton(
+                            icon: const Icon(Icons.edit,
+                                color: AppColors.neon, size: 20),
+                            tooltip: 'Editar',
+                            onPressed: () => _openEditor(signal: s),
+                          ),
+                          IconButton(
+                            icon: const Icon(Icons.delete_outline,
+                                color: AppColors.danger, size: 20),
+                            tooltip: 'Eliminar',
+                            onPressed: () => _delete(s),
+                          ),
+                        ],
+                      ),
                     ),
                   );
                 },
@@ -144,6 +149,7 @@ class _SignalEditorScreenState extends State<SignalEditorScreen> {
   late final TextEditingController _assetCtrl;
   late final TextEditingController _riskCtrl;
   late String _direction;
+  late bool _active;
   String? _error;
   bool _saving = false;
 
@@ -165,6 +171,7 @@ class _SignalEditorScreenState extends State<SignalEditorScreen> {
     _assetCtrl = TextEditingController(text: s?.assetName ?? '');
     _riskCtrl = TextEditingController(text: s?.risk ?? '');
     _direction = s?.direction ?? SignalDirection.compra;
+    _active = s?.active ?? true;
   }
 
   @override
@@ -198,6 +205,7 @@ class _SignalEditorScreenState extends State<SignalEditorScreen> {
           direction: _direction,
           risk: risk,
           updatedBy: updatedBy,
+          active: _active,
         );
       } else {
         await _fs.createSignal(
@@ -205,6 +213,7 @@ class _SignalEditorScreenState extends State<SignalEditorScreen> {
           direction: _direction,
           risk: risk,
           updatedBy: updatedBy,
+          active: _active,
         );
       }
       if (!mounted) return;
@@ -292,6 +301,44 @@ class _SignalEditorScreenState extends State<SignalEditorScreen> {
                       onPressed: () => setState(() => _riskCtrl.text = r),
                     ),
                 ],
+              ),
+              const SizedBox(height: 22),
+              const _Label('ESTADO'),
+              const SizedBox(height: 8),
+              Container(
+                padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
+                decoration: BoxDecoration(
+                  color: AppColors.surface,
+                  borderRadius: BorderRadius.circular(12),
+                  border: Border.all(
+                    color: _active ? AppColors.neon : const Color(0xFF26323C),
+                  ),
+                ),
+                child: Row(
+                  children: [
+                    Icon(
+                      _active ? Icons.visibility : Icons.visibility_off,
+                      color: _active ? AppColors.neon : AppColors.textMuted,
+                      size: 20,
+                    ),
+                    const SizedBox(width: 12),
+                    Expanded(
+                      child: Text(
+                        _active
+                            ? 'Activa (visible para los usuarios)'
+                            : 'Inactiva (oculta para los usuarios)',
+                        style: const TextStyle(
+                            color: AppColors.textMuted, fontSize: 13),
+                      ),
+                    ),
+                    Switch(
+                      value: _active,
+                      activeThumbColor: AppColors.neon,
+                      inactiveThumbColor: AppColors.danger,
+                      onChanged: (v) => setState(() => _active = v),
+                    ),
+                  ],
+                ),
               ),
               if (_error != null) ...[
                 const SizedBox(height: 16),

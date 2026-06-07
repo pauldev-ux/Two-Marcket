@@ -80,6 +80,7 @@ class FirestoreService {
       'email': email.trim(),
       'role': role,
       'active': active,
+      'deleted': false,
       'createdAt': FieldValue.serverTimestamp(),
       'createdBy': createdBy,
     });
@@ -135,6 +136,7 @@ class FirestoreService {
     required String direction,
     required String risk,
     required String updatedBy,
+    bool active = true,
   }) async {
     final ref = _signals.doc();
     await ref.set({
@@ -142,7 +144,7 @@ class FirestoreService {
       'assetName': assetName.trim(),
       'direction': direction,
       'risk': risk.trim(),
-      'active': true,
+      'active': active,
       'createdAt': FieldValue.serverTimestamp(),
       'updatedAt': FieldValue.serverTimestamp(),
       'updatedBy': updatedBy,
@@ -155,11 +157,13 @@ class FirestoreService {
     required String direction,
     required String risk,
     required String updatedBy,
+    required bool active,
   }) async {
     await _signals.doc(id).update({
       'assetName': assetName.trim(),
       'direction': direction,
       'risk': risk.trim(),
+      'active': active,
       'updatedAt': FieldValue.serverTimestamp(),
       'updatedBy': updatedBy,
     });

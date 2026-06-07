@@ -1,4 +1,6 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Requerido para conectarse a Firebase / internet. -->
+    <uses-permission android:name="android.permission.INTERNET"/>
     <application
         android:label="TWO MARKETS"
         android:name="${applicationName}"

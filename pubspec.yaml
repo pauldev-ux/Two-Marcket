@@ -52,6 +52,16 @@ dev_dependencies:
   # rules and activating additional ones.
   flutter_lints: ^6.0.0
 
+  # Genera el ícono launcher de Android a partir de assets/icons/icon.png.
+  flutter_launcher_icons: ^0.14.4
+
+# Configuración del ícono launcher (solo Android por ahora).
+flutter_launcher_icons:
+  android: true
+  ios: false
+  image_path: "assets/icons/icon.png"
+  min_sdk_android: 21
+
 # For information on the generic Dart part of this file, see the
 # following page: https://dart.dev/tools/pub/pubspec
 
